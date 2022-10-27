@@ -33,7 +33,7 @@ Finally, if you made any animations, make sure to export these under Animation->
 ![](https://i.imgur.com/Zod1KYV.png)  
   
 ## Importing into BounceStyles  
-In order to get our outfit pieces into teh game, we need to do two things: Registering the pieces of your model into BounceStyles through the styles json files, and providing your models, textures, and animations through resource pack(s).  
+In order to get our outfit pieces into the game, we need to do two things: Registering the pieces of your model into BounceStyles through the styles json files, and providing your models, textures, and animations through resource pack(s).  
   
 ### Registering  
 To register our outfit pieces, we need to modify the relevant json files within the `minecraft/styles` folder. For example, if our model contains a Hat we wish to register, we need to register that in `Hats.json`, and the same goes for Body, Legs, and Feet.   
