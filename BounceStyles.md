@@ -33,10 +33,10 @@ Finally, if you made any animations, make sure to export these under Animation->
 ![](https://i.imgur.com/Zod1KYV.png)  
   
 ## Importing into BounceStyles  
-BounceStyles aims to make it easy to make items for each part of your provided models. This is done through two things: Registering the pieces of your model into BounceStyles through the styles json files, and providing your models, textures, and animations through resource pack(s).  
+In order to get our outfit pieces into teh game, we need to do two things: Registering the pieces of your model into BounceStyles through the styles json files, and providing your models, textures, and animations through resource pack(s).  
   
 ### Registering  
-To register our outfit pieces, we need to modify the relevant json files within the `minecraft/styles` folder. If our model contains a Hat we wish to register, we need to register that in `Hats.json`, and the same goes for Body, Legs, and Feet.   
+To register our outfit pieces, we need to modify the relevant json files within the `minecraft/styles` folder. For example, if our model contains a Hat we wish to register, we need to register that in `Hats.json`, and the same goes for Body, Legs, and Feet.   
   
 I'll provide an entry template that shows all options available for an item, however only `name` is required. The rest will be automatically assumed using `name` if they aren't present. For example, if we register a Head item with the name `my_model`, BounceStyles will assume the model is found in `assets/bounce_styles/geo/my_model.geo.json`, and will register it as `bounce_styles:my_model_head` in-game.  
   
@@ -60,4 +60,6 @@ Also make sure you follow these rules with your assets:
 * Make sure your textures are inside `assets/namespace/textures`
 * Make sure your animations are inside `assets/namespace/animations`  
   
+![](https://i.imgur.com/rcANa55.png)
+
 Additionally, if you wish to give your item it's own Item Model, you can do so under the `bounce_styles` namespace. So with the `my_item` Hat Item example, we can make an item model under `assets/bounce_styles/models/item/my_item_head.json`.
