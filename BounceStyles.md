@@ -31,3 +31,33 @@ Saving the texture is as simple as clicking the save button next to your texture
 Finally, if you made any animations, make sure to export these under Animation->Export Animations... (and choose which animations you wish to export), which follow the same rules/tips as models. These files I recommend ending with ".animation.json".  
 
 ![](https://i.imgur.com/Zod1KYV.png)  
+  
+## Importing into BounceStyles  
+BounceStyles aims to make it easy to make items for each part of your provided models. This is done through two things: Registering the pieces of your model into BounceStyles through the styles json files, and providing your models, textures, and animations through resource pack(s).  
+  
+### Registering  
+To register our outfit pieces, we need to modify the relevant json files within the `minecraft/styles` folder. If our model contains a Hat we wish to register, we need to register that in `Hats.json`, and the same goes for Body, Legs, and Feet.   
+  
+I'll provide an entry template that shows all options available for an item, however only `name` is required. The rest will be automatically assumed using `name` if they aren't present. For example, if we register a Head item with the name `my_model`, BounceStyles will assume the model is found in `assets/bounce_styles/geo/my_model.geo.json`, and will register it as `bounce_styles:my_model_head` in-game.  
+  
+```
+  {
+    "name": "my_model",
+    "model_id": "my_namespace:geo/my_item_model.geo.json",
+    "texture_id": "my_namespace:textures/my_textures/my_item_texture.png",
+    "animation_id": "my_namespace:animations/my_item_animations/my_item.animation.json",
+    "animations": {
+      "idle": "idle_anim"
+    }
+  }
+```
+  
+### Resource Packs  
+Structuring your resources is important. You can use any namespace you like (for example: Minecraft's namespace is `minecraft`, so it's resources fall under `assets/minecraft/`). By default, BounceStyles assumes your resources use the `bounce_styles` namespace. If you wish to use your own, you will need to specify this when we get to registering our items.  
+
+Also make sure you follow these rules with your assets:
+* Make sure your models are inside `assets/namespace/geo`
+* Make sure your textures are inside `assets/namespace/textures`
+* Make sure your animations are inside `assets/namespace/animations`  
+  
+Additionally, if you wish to give your item it's own Item Model, you can do so under the `bounce_styles` namespace. So with the `my_item` Hat Item example, we can make an item model under `assets/bounce_styles/models/item/my_item_head.json`.
