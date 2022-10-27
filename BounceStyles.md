@@ -60,6 +60,6 @@ Also make sure you follow these rules with your assets:
 * Make sure your textures are inside `assets/namespace/textures`
 * Make sure your animations are inside `assets/namespace/animations`  
   
-![](https://i.imgur.com/rcANa55.png)
+![](https://i.imgur.com/tsSW92B.png)
 
 Additionally, if you wish to give your item it's own Item Model, you can do so under the `bounce_styles` namespace. So with the `my_item` Hat Item example, we can make an item model under `assets/bounce_styles/models/item/my_item_head.json`.
