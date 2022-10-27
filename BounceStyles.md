@@ -11,7 +11,7 @@ Some important things to note about creating your models:<br>
 * While you can delete the "dontTouch" cubes if you really don't want the reference, the existing bones must remain otherwise the model will not function. i.e. bipedHead, armorHead, bipedBody, armorBody etc.<br>
 * A good practice, especially if you wish to animate parts of your model, is to make sure all your cubes are at least within their own bone child under the relevant armor bone. If you only animate the armor bone, the animation will not be applied in game. (See below for an example of how to properly structure your bones)
 ![](https://i.imgur.com/HrVAmBl.png)
-### Exporting<br>
+## Exporting<br>
 _(This section may be simplified once I work on a Blockbench plugin, but for now I'll guide you through the regular export process)<br>_
 When we export, we'll need to export two-to-three things (depending on if you made animations).
 1. The Model
