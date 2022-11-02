@@ -36,7 +36,21 @@ Finally, if you made any animations, make sure to export these under Animation->
 In order to get our outfit pieces into the game, we need to do two things: Registering the pieces of your model into BounceStyles through the styles json files, and providing your models, textures, and animations through resource pack(s).  
   
 ### Registering  
-To register our outfit pieces, we need to modify the relevant json files within the `minecraft/styles` folder. For example, if our model contains a Hat we wish to register, we need to register that in `Hats.json`, and the same goes for Body, Legs, and Feet.   
+To register our outfit pieces, we need to modify the relevant json files within the `minecraft/styles` folder. For example, if our model contains a Hat and Jacket, we need to register that in `Head.json` and `Body.json`. The applies for each slot; `Head`, `Body`, `Legs`, and `Feet`.  
+  
+You can use the following list to understand what properties you can specify when adding a new entry to a json;  
+`name` - (Required) Used for registering the item internally, and as a backup in case you don't specify some later properties.  
+`model_id` - (Optional) Used to specifically tell BounceStyles which model file to use. Otherwise, it will use `name` and assume the location as follows: `assets/bounce_styles/geo/name.geo.json`  
+`texture_id` - (Optional) Used to specifically tell BounceStyles which texture file to apply to your model. Otherwise, it will use `name` and assume the location as follows: `assets/bounce_styles/textures/name.png`  
+`animations` - (Optional) Used to tell BounceSMP which Animations, from your .animation.json, to associate with particular player states. (More details further below).  
+`animation_id` - (Optional) Used to specifically tell BounceStyles which animation file to use (If you also specify `animations`). Otherwise, it will use `name` and assume the location as follows: `assets/bounce_styles/animations/name.animation.json`  
+  
+When it comes to animations, there are a couple of states you can assign animations to, as follows;  
+`idle` - When the player is standing still.  
+`walking` - When the player is walking.  
+`sprinting` - When the player is sprinting.  
+`sneaking` - When the player is sneaking/crouched.  
+You don't need to define all of these states, only the ones that you wish to apply animations to.  
   
 I'll provide an entry template that shows all options available for an item, however only `name` is required. The rest will be automatically assumed using `name` if they aren't present. For example, if we register a Head item with the name `my_model`, BounceStyles will assume the model is found in `assets/bounce_styles/geo/my_model.geo.json`, and will register it as `bounce_styles:my_model_head` in-game.  
   
@@ -47,7 +61,10 @@ I'll provide an entry template that shows all options available for an item, how
     "texture_id": "my_namespace:textures/my_textures/my_item_texture.png",
     "animation_id": "my_namespace:animations/my_item_animations/my_item.animation.json",
     "animations": {
-      "idle": "idle_anim"
+      "idle": "idle_anim",
+      "walking": "walking_anim",
+      "sneaking": "sneaking_anim",
+      "sprinting": "sprinting_anim"
     }
   }
 ```
