@@ -44,6 +44,7 @@ You can use the following list to understand what properties you can specify whe
 `texture_id` - (Optional) Used to specifically tell BounceStyles which texture file to apply to your model. Otherwise, it will use `name` and assume the location as follows: `assets/bounce_styles/textures/name.png`  
 `animations` - (Optional) Used to tell BounceSMP which Animations, from your .animation.json, to associate with particular player states. (More details further below).  
 `animation_id` - (Optional) Used to specifically tell BounceStyles which animation file to use (If you also specify `animations`). Otherwise, it will use `name` and assume the location as follows: `assets/bounce_styles/animations/name.animation.json`  
+`hidden_parts` - (Optional) A Json Array used to specify Player Model Parts to hide when this piece is equipped. Available parts include: `head`, `body`, `left_arm`, `right_arm`, `left_leg`, and `right_leg`.
   
 When it comes to animations, there are a couple of states you can assign animations to, as follows;  
 `idle` - When the player is standing still.  
@@ -65,7 +66,11 @@ I'll provide an entry template that shows all options available for an item, how
       "walking": "walking_anim",
       "sneaking": "sneaking_anim",
       "sprinting": "sprinting_anim"
-    }
+    },
+    "hidden_parts": [
+      "head",
+      "body"
+    ]
   }
 ```
   
