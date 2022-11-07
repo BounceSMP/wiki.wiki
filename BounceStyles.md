@@ -53,14 +53,14 @@ When it comes to animations, there are a couple of states you can assign animati
 `sneaking` - When the player is sneaking/crouched.  
 You don't need to define all of these states, only the ones that you wish to apply animations to.  
   
-I'll provide an entry template that shows all options available for an item, however only `name` is required. The rest will be automatically assumed using `name` if they aren't present. For example, if we register a Head item with the name `my_model`, BounceStyles will assume the model is found in `assets/bounce_styles/geo/my_model.geo.json`, and will register it as `bounce_styles:my_model_head` in-game.  
+I'll provide an entry template that shows all options available for an item, however only `name` is required. The rest will be automatically assumed using `name` if they aren't present. For example, if we register a Head item with the name `my_model`, BounceStyles will assume the model is found in `assets/bounce_styles/geo/my_model.geo.json`, and will register it as `bounce_styles:my_model_head` in-game. If you specify a model, texture, or animation id, these will automatically direct to the relevant folder within the given namespace. For the example below, the `model_id` would point to `assets/my_namespace/geo/my_item_model.geo.json`, etc.  
   
 ```
   {
     "name": "my_model",
-    "model_id": "my_namespace:geo/my_item_model.geo.json",
-    "texture_id": "my_namespace:textures/my_textures/my_item_texture.png",
-    "animation_id": "my_namespace:animations/my_item_animations/my_item.animation.json",
+    "model_id": "my_namespace:my_item_model.geo.json",
+    "texture_id": "my_namespace:my_item_texture.png",
+    "animation_id": "my_namespace:my_item.animation.json",
     "animations": {
       "idle": "idle_anim",
       "walking": "walking_anim",
