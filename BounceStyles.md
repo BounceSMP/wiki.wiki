@@ -54,8 +54,8 @@ When it comes to animations, there are a couple of states you can assign animati
 `sneaking` - When the player is sneaking/crouched.  
 `flying` - When the player is Flying with Elytra.  
 `swimming` - When the player is Swimming.  
-`in_air` - When the player is not on the ground. (Jumping, Falling etc. - Flying takes higher priority than this.)
-You don't need to define all of these states, only the ones that you wish to apply animations to.  
+`in_air` - When the player is not on the ground. (Jumping, Falling etc. - Flying takes higher priority than this.)  
+**_You don't need to define all of these states, only the ones that you wish to apply animations to_**.  
   
 I'll provide an entry template that shows all options available for an item, however only `name` is required. The rest will be automatically assumed using `name` if they aren't present. For example, if we register a Head item with the name `my_model`, BounceStyles will assume the model is found in `assets/bounce_styles/geo/my_model.geo.json`, and will register it as `bounce_styles:my_model_head` in-game. If you specify a model, texture, or animation id, these will automatically direct to the relevant folder within the given namespace. For the example below, the `model_id` would point to `assets/my_namespace/geo/my_item_model.geo.json`, etc.  
   
