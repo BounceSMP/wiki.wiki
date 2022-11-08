@@ -44,6 +44,7 @@ You can use the following list to understand what properties you can specify whe
 `texture_id` - (Optional) Used to specifically tell BounceStyles which texture file to apply to your model. Otherwise, it will use `name` and assume the location as follows: `assets/bounce_styles/textures/name.png`  
 `animations` - (Optional) Used to tell BounceSMP which Animations, from your .animation.json, to associate with particular player states. (More details further below).  
 `animation_id` - (Optional) Used to specifically tell BounceStyles which animation file to use (If you also specify `animations`). Otherwise, it will use `name` and assume the location as follows: `assets/bounce_styles/animations/name.animation.json`  
+`transition_ticks` - (Optional) Specify how long animation transitions should take between states. (i.e. from Idle to Walking, etc.)
 `hidden_parts` - (Optional) A Json Array used to specify Player Model Parts to hide when this piece is equipped. Available parts include: `head`, `body`, `left_arm`, `right_arm`, `left_leg`, and `right_leg`.
   
 When it comes to animations, there are a couple of states you can assign animations to, as follows;  
@@ -51,6 +52,8 @@ When it comes to animations, there are a couple of states you can assign animati
 `walking` - When the player is walking.  
 `sprinting` - When the player is sprinting.  
 `sneaking` - When the player is sneaking/crouched.  
+`flying` - When the player is Flying with Elytra.  
+`swimming` - When the player is Swimming.  
 You don't need to define all of these states, only the ones that you wish to apply animations to.  
   
 I'll provide an entry template that shows all options available for an item, however only `name` is required. The rest will be automatically assumed using `name` if they aren't present. For example, if we register a Head item with the name `my_model`, BounceStyles will assume the model is found in `assets/bounce_styles/geo/my_model.geo.json`, and will register it as `bounce_styles:my_model_head` in-game. If you specify a model, texture, or animation id, these will automatically direct to the relevant folder within the given namespace. For the example below, the `model_id` would point to `assets/my_namespace/geo/my_item_model.geo.json`, etc.  
@@ -63,9 +66,7 @@ I'll provide an entry template that shows all options available for an item, how
     "animation_id": "my_namespace:my_item.animation.json",
     "animations": {
       "idle": "idle_anim",
-      "walking": "walking_anim",
-      "sneaking": "sneaking_anim",
-      "sprinting": "sprinting_anim"
+      "walking": "walking_anim"
     },
     "hidden_parts": [
       "head",
