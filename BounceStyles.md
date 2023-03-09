@@ -36,6 +36,7 @@ Finally, if you made any animations, make sure to export these under Animation->
 In order to get our outfit pieces into the game, we need to do two things: Registering the pieces of your model into BounceStyles through the styles json files, and providing your models, textures, and animations through resource pack(s).  
   
 ### Registering  
+**NOTE: THIS SEGMENT IS OUTDATED AS OF 2.0. I WILL TRY TO UPDATE THIS WITH NEW INFORMATION ASAP**
 To register our outfit pieces, we need to modify the relevant json files within the `minecraft/styles` folder. For example, if our model contains a Hat and Jacket, we need to register it within `Head.json` and `Body.json`. This can be applied for each slot, as needed; `Head`, `Body`, `Legs`, and `Feet`.  
   
 You can use the following list to understand what properties you can specify when adding a new entry to a json;  
